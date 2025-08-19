@@ -1,14 +1,27 @@
-<h1>Tasks</h1>
+<h1 class="mb-4">Tasks</h1>
+<%= link_to new_task_path, class: "btn btn-success mb-3" do %>
+  <i class="fas fa-plus"></i> 
+<% end %>
 
-<p><%= link_to "New task", new_task_path %></p>
-<ul>
-  <% @tasks.each do |task| %>
-    <li><%= link_to task.title, task_path(task) %>
-    <% if task.completed %>
-      (completed)
-    <% end %>
-    <%= link_to "Edit", edit_task_path(task) %>
-    <%= link_to "Delete", task_path(task), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
-    </li>
-  <% end %>
-</ul>
+<% @tasks.each do |task| %>
+  <div class="task d-flex justify-content-between align-items-center mb-2 p-3 border rounded shadow-sm bg-light">
+    <div>
+      <%= link_to task.title, task_path(task), class: "fw-bold text-decoration-none" %>
+      <br>
+      <small><%= task.details %></small>
+      <% if task.completed %>
+        <span class="badge bg-success ms-2">Completed</span>
+      <% end %>
+    </div>
+
+    <div class="d-flex gap-2">
+      <%= link_to edit_task_path(task), class: "btn btn-link text-primary p-0" do %>
+        <i class="fas fa-edit"></i>
+      <% end %>
+
+      <%= button_to task_path(task), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-link text-danger p-0" do %>
+        <i class="fas fa-trash"></i>
+      <% end %>
+    </div>
+  </div>
+<% end %>

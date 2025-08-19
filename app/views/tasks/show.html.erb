@@ -1,12 +1,21 @@
-<h1><%= @task.title %></h1>
+<h1 class="mb-4"><%= @task.title %></h1>
 
-<p><%= @task.details %></p>
+<p class="mb-3"><%= @task.details %></p>
 
-<p>Status: <%= @task.completed ? "completed" : "not completed" %></p>
+<% if @task.completed %>
+  <span class="badge bg-success mb-3">Completed</span>
+<% end %>
 
-<p>
-  <%= link_to "Back to list", tasks_path %> |
-  <%= link_to "Edit", edit_task_path(@task) %> |
-  <%= link_to "Delete", task_path(@task),
-              data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
-</p>
+<div class="d-flex gap-3">
+  <%= link_to edit_task_path(@task), class: "btn btn-primary" do %>
+    <i class="fas fa-edit"></i>
+  <% end %>
+
+  <%= button_to task_path(@task), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-danger" do %>
+    <i class="fas fa-trash"></i>
+  <% end %>
+
+  <%= link_to tasks_path, class: "btn btn-secondary" do %>
+    <i class="fas fa-arrow-left"></i>
+  <% end %>
+</div>

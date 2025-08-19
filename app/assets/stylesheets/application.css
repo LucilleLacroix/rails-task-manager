@@ -13,3 +13,56 @@
  *= require_tree .
  *= require_self
  */
+/* Tasks - Bloc-notes style */
+
+body {
+  background-color: #fff8dc; /* couleur papier */
+  font-family: 'Courier New', Courier, monospace;
+  padding: 2rem;
+}
+
+.container-notes {
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: #fffaf0;
+  border: 2px solid #f0e68c;
+  box-shadow: 4px 4px 10px rgba(0,0,0,0.1);
+  padding: 2rem;
+  border-radius: 8px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Courier New', Courier, monospace;
+  color: #8b4513; /* couleur encre */
+}
+
+.task-card {
+  background-color: #fffaf0;
+  border: 1px dashed #d2b48c;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-radius: 5px;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+}
+
+.task-card h5 {
+  margin-bottom: 0.5rem;
+}
+
+.task-card p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.text-success { color: #228B22 !important; } /* tâches complétées vert */
+.text-danger { color: #B22222 !important; }  /* delete rouge */
+.text-warning { color: #DAA520 !important; } /* edit doré */
+.text-info { color: #1E90FF !important; }    /* show bleu */
